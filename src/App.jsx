@@ -27,7 +27,13 @@ const App = () => {
   };
 
   // state'de tutulan todo'yu güncelleyicek fonksiyon
+  const updateTodo = (id, updateData) => {
+    const updatedTodos = todos.map((todo) =>
+      todo.id === id ? updateData : todo
+    );
 
+    setTodos(updatedTodos);
+  };
   return (
     <>
       <div className="app-container">
@@ -40,7 +46,12 @@ const App = () => {
 
         <div className="list">
           {todos.map((todo) => (
-            <ListItem key={todo.id} todo={todo} deleteTodo={deleteTodo} />
+            <ListItem
+              key={todo.id}
+              todo={todo}
+              deleteTodo={deleteTodo}
+              updateTodo={updateTodo}
+            />
           ))}
         </div>
       </div>
