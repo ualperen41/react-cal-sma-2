@@ -3,13 +3,31 @@ import Form from "../components/form";
 import api from "../api/axios";
 import ListItem from "../components/Listitem";
 const App = () => {
+  // ekrana basılacak todo'ları tuttuğumuz state
   const [todos, setTodos] = useState([]);
   useEffect(() => {
-    // ekrana basılacak todo'ları tuttuğumuz state
+    // api'a gönderilecek parametreleri ayarla
+    const params = { _sort: "date", _order: "desc" };
 
-    //axios ile
-    api.get("/todos").then((res) => setTodos(res.data));
+    // api'dan todo verilerini al (axios) ve state'e aktar
+    api.get("/todos", { params }).then((res) => setTodos(res.data));
   }, []);
+
+  // state'e yeni todoyu ekleyicek fonksiyon
+  const addTodo = (newTodo) => {
+    setTodos([newTodo, ...todos]);
+  };
+
+  // state'den todoyu kaldıran fonksiyon
+  const deleteTodo = (deleteId) => {
+    //parametre oalrak gelen id li todoyu diziden kaldır
+    const filtredTodos = todos.filter((todo) => todo.id !== deleteId);
+    //state güncelle
+    setTodos(filtredTodos);
+  };
+
+  // state'de tutulan todo'yu güncelleyicek fonksiyon
+
   return (
     <>
       <div className="app-container">
@@ -17,11 +35,12 @@ const App = () => {
           <h1>TODO APP</h1>
           <p>Pratik için basit bir CRUD uygulaması</p>
         </header>
-        <Form />
 
-        <div>
+        <Form addTodo={addTodo} />
+
+        <div className="list">
           {todos.map((todo) => (
-            <ListItem key={todo.id} todo={todo} />
+            <ListItem key={todo.id} todo={todo} deleteTodo={deleteTodo} />
           ))}
         </div>
       </div>

@@ -85,3 +85,110 @@ header {
     }
   }
 }
+
+/* Liste */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.list-item {
+  background: white;
+  border: 2px solid #e0e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  &:hover {
+    border-color: #3498db;
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.1);
+  }
+  .item-content {
+    margin-bottom: 15px;
+  }
+  .item-title {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  .item-details {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .item-category {
+    background: #2980b9;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  .item-date {
+    color: #7f8c8d;
+    font-size: 14px;
+  }
+  .item-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    .edit-btn,
+    .delete-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .edit-btn {
+      background: #f39c12;
+      color: white;
+      &:hover {
+        background-color: #e67e22;
+      }
+    }
+    .delete-btn {
+      background: #e73c3c;
+      color: white;
+      &:hover {
+        background-color: #c0392b;
+      }
+    }
+  }
+}
+
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  .edit-inputs {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+  }
+  input,
+  select {
+    padding: 5px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+
+    &:nth-child(1) {
+      background: #27ae60;
+      color: white;
+    }
+  }
+}

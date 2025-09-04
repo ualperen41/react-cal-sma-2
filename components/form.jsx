@@ -1,6 +1,31 @@
-const Form = () => {
+import api from "../api/axios";
+const Form = ({ addTodo }) => {
+  const handleSubmit = (e) => {
+    // sayfa yenilemeyi engeller
+    e.preventDefault();
+
+    // title değerinin tanımlı değilse fonksiyonu durdur
+    if (!e.target[0].value.trim()) return alert("İçerik boş olamaz");
+
+    // yeni todo nesnesini oluştur
+    const newTodo = {
+      title: e.target[0].value,
+      category: e.target[1].value,
+      date: new Date().getTime(),
+    };
+    // yeni todo verisini api'a kaydet
+    api.post("/todos", newTodo).then((res) => {
+      // state'i güncelle
+      addTodo(res.data);
+      // bildirim gönder
+      alert("Yeni todo oluşturuldu");
+
+      // formu sıfırla
+      e.target.reset();
+    });
+  };
   return (
-    <form className="form-container">
+    <form onSubmit={handleSubmit} className="form-container">
       <h2>Yeni Öğre Ekle</h2>
 
       <div className="form-group">
